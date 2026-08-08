@@ -1,4 +1,4 @@
-# AGENTS.md
+# about.md
 
 一个 ML 算法学习日志（梯度提升：XGBoost / LightGBM）。README 与全套 checkboxes 在 `README.md`；交接上下文先读 `HANDOFF.md`（中文）。
 
