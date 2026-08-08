@@ -1,0 +1,50 @@
+# =====================================================================
+# Python / general
+# =====================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*~*.ipynb
+
+# Serialized models / artifacts
+*.pkl
+*.model
+*.joblib
+*.h5
+
+# Data (keep the folder, ignore its contents)
+/datasets/*
+!/datasets/.gitkeep
+!/datasets/README.md
+
+# Models (keep the folder, ignore its contents)
+/models/*
+!/models/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Test / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs
+logs/
+*.log
