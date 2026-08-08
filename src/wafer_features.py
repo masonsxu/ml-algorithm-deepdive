@@ -1,4 +1,4 @@
-"""晶圆 SPD→SP4 良率预测的可复用特征与评估工具。
+"""晶圆 探针→老化 良率预测的可复用特征与评估工具。
 
 模块职责（供 notebooks 与脚本使用，仓库内使用绝对导入）：
 - ``load_data``           加载探针+老化合并宽表与规格限值表
@@ -133,7 +133,8 @@ def _pick_by_cv_auc(df: pd.DataFrame, targets: List[str], limits: pd.DataFrame) 
     lim = limits.set_index("test")
     best, best_auc = None, -1.0
     meta = [c for c in ("WaferID", "X", "Y", "Target") if c in df.columns]
-    X = df.drop(columns=meta)
+    probe = [c for c in df.columns if c.startswith("PROBE_TEST_")]
+    X = df[probe] if probe else df.drop(columns=meta)
     groups = df["WaferID"]
     for t in targets:
         lo, hi = lim.loc[t, "lo"], lim.loc[t, "hi"]
@@ -154,6 +155,71 @@ def _pick_by_cv_auc(df: pd.DataFrame, targets: List[str], limits: pd.DataFrame) 
     if best is None:
         raise RuntimeError("候选目标都无法完成交叉验证。")
     return best
+
+
+def score_target_candidates_by_auc(
+    df: pd.DataFrame,
+    candidates: pd.DataFrame,
+    limits: pd.DataFrame,
+    n_splits: int = 5,
+) -> pd.DataFrame:
+    """用轻量 GroupKFold-CV XGB 依次为每个候选目标打分，量化「探针特征对该
+    目标的判别力」（可学性），作为目标选择的证据表。
+
+    Returns
+    -------
+    DataFrame: test / pass_rate / mean_auc / n_folds
+    """
+    import xgboost as xgb
+
+    lim = limits.set_index("test")
+    meta = [c for c in ("WaferID", "X", "Y", "Target") if c in df.columns]
+    probe = [c for c in df.columns if c.startswith("PROBE_TEST_")]
+    if probe:  # 只用探针参数打分：预测时刻仅探针特征可得
+        X = df[probe]
+    else:
+        X = df.drop(columns=meta)
+    groups = df["WaferID"]
+    usable = candidates[candidates["in_range"]]
+    gkf = GroupKFold(n_splits=n_splits)
+    rows = []
+    for t in usable["test"]:
+        lo, hi = lim.loc[t, "lo"], lim.loc[t, "hi"]
+        y = pd.Series(((df[t] >= lo) & (df[t] <= hi)).astype(int), index=df.index)
+        aucs = []
+        for tr_idx, va_idx in gkf.split(X, y, groups):
+            if y.iloc[va_idx].nunique() < 2:
+                continue
+            m = xgb.XGBClassifier(n_estimators=50, max_depth=3, eval_metric="logloss",
+                                  tree_method="hist", verbosity=0, random_state=42)
+            m.fit(X.iloc[tr_idx], y.iloc[tr_idx])
+            aucs.append(roc_auc_score(y.iloc[va_idx], m.predict_proba(X.iloc[va_idx])[:, 1]))
+        rate = float(candidates.loc[candidates["test"] == t, "pass_rate"].iloc[0])
+        rows.append({"test": t, "pass_rate": rate,
+                     "mean_auc": float(np.mean(aucs)) if aucs else np.nan,
+                     "n_folds": len(aucs)})
+    return pd.DataFrame(rows)
+
+
+def select_target_by_cv_auc(
+    df: pd.DataFrame,
+    candidates: pd.DataFrame,
+    limits: pd.DataFrame,
+) -> str:
+    """依据有证据的目标选择：对每个候选 pass/fail 目标做轻量 GroupKFold-CV XGB，
+    取验证 AUC（可学性）最高的一列作为预测目标。
+
+    Parameters
+    ----------
+    df : 原始数据
+    candidates : ``scan_target_candidates`` 的输出
+    limits: 规格表（列: test/lo/hi）
+    """
+    scored = score_target_candidates_by_auc(df, candidates, limits)
+    scored = scored.dropna(subset=["mean_auc"])
+    if scored.empty:
+        raise RuntimeError("候选目标都无法完成交叉验证。")
+    return scored.loc[scored["mean_auc"].idxmax(), "test"]
 
 
 def grid_neighbor_mean(

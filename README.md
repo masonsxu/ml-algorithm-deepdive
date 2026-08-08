@@ -57,6 +57,11 @@ notebook** 和一个**干净可复用的模块**。
 - [ ] 深入：XGBoost 内部实现（近似分裂查找）
 - [ ] 集成三大梯度提升器（stacking）
 
+### 晶圆良率实战（真实数据）
+- [x] 特征分析 —— `notebooks/wafer_yield/01_feature_analysis.ipynb`
+- [x] XGBoost 训练+预测+可视化 —— `notebooks/wafer_yield/02_xgboost.ipynb`
+- [x] LightGBM + 空间维度特征 —— `notebooks/wafer_yield/03_lightgbm.ipynb`
+
 ---
 
 ## 🧰 技术栈

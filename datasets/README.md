@@ -20,7 +20,7 @@
 
 - **文件**：`wafer_probe/probe_combine.csv`（223 个测试参数 + 坐标）、`wafer_probe/test_limits.csv`（参数规格限）。
 - **下载**：`uv run python scripts/download_wafer_data.py`（自动下载 + SHA256 校验）。
-- **结构**：每行一个 Die，`X/Y` 为晶圆内坐标；`PROBE_TEST_*` 为探针（量产前）参数，`BI_TEST_*` 为老化（量产后）参数——对应 SPD→SP4 的双阶段测试结构。
+- **结构**：每行一个 Die，`X/Y` 为晶圆内坐标；`PROBE_TEST_*` 为探针（量产前）参数，`BI_TEST_*` 为老化（量产后）参数——对应晶圆测试「探针（量产前）→老化（量产后）」的双阶段结构。
 - **任务**：用探针参数预测某老化参数的 pass/fail（良率判断），目标列由 EDA 阶段按规格限自动挑选。
 
 ## 快速开始
