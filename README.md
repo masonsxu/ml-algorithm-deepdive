@@ -31,6 +31,18 @@ notebook** 和一个**干净可复用的模块**。
 
 ---
 
+## 📌 项目声明
+
+> **本仓库是个人学习笔记**，用于记录梯度提升算法的理论与实践探索，**非生产级代码**，
+> 不提供任何担保（详见 [LICENSE](LICENSE)）。
+
+- **数据与代码来源**：晶圆良率实战（`notebooks/wafer_yield/`）使用的数据集与部分分析
+  思路参考自 [SparrowChang/Machine-learning-project](https://github.com/SparrowChang/Machine-learning-project)；
+  该上游仓库未声明 License，本仓库仅作学习用途，数据集登记见 `datasets/README.md`。
+- **开源协议**：代码与文档遵循 **MIT License**（[LICENSE](LICENSE)）。
+
+---
+
 ## 🗺️ 学习路线图
 
 ### 理论与笔记
