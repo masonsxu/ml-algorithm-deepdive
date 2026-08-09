@@ -39,4 +39,4 @@
 - 准确率差异通常很小；真正的差异在于速度、内存与参数敏感性。
 - 对比前务必分别对每个库调优超参数，才能做到「同标准对比」。
 
-<!-- TODO: 分数通过 `03_performance_benchmark.ipynb` 回填。 -->
+<!-- TODO: 分数通过 `notebooks/dry_bean/02_xgboost.ipynb` 与 `03_lightgbm.ipynb` 的 OOF 指标回填。 -->

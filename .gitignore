@@ -27,11 +27,11 @@ env/
 # Data (commit the real datasets; keep stray temp dirs ignored)
 /datasets/*
 !/datasets/README.md
-!/datasets/insurance.csv
-!/datasets/wafer_probe/
-/datasets/wafer_probe/*
-!/datasets/wafer_probe/probe_combine.csv
-!/datasets/wafer_probe/test_limits.csv
+!/datasets/dry_bean/
+!/datasets/dry_bean/dry_bean.csv
+!/datasets/covertype/
+!/datasets/covertype/covtype.data
+!/datasets/covertype/covtype.info
 
 # Models (keep the folder, ignore its contents)
 /models/*

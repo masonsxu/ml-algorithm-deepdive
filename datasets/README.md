@@ -1,30 +1,33 @@
 # 数据集
 
-本目录存放实验用数据集与说明。当前**纳入版本控制**的真实数据：`insurance.csv`、
-`wafer_probe/`（豁免规则在 `.gitignore` 中单独放行）。
+本目录存放实验用数据集与说明。当前纳入版本控制的真实数据：`dry_bean/dry_bean.csv`。
 
 ## 数据集规范
 
-- 真实数据入 git 前必须可在 `datasets/README.md` 查到登记（描述、license、来源）。
-- 每个数据集都要记录描述、许可证与下载链接。
+- 真实数据入 git 前必须在此登记（描述、license、来源）。
+- 数据以静态 CSV 形式入库，notebook 内 `pd.read_csv("datasets/xxx.csv")` 离线读取，
+  不依赖任何运行时联网下载（`sklearn.fetch_*` 一律不用）。
 - 处理/清洗后的版本放在本地 `datasets/` 目录；提交前确认 license 允许分发。
 
-## 数据集表（模板）
+## 数据集表
 
 | 数据集 | 任务 | 来源 | License | 说明 |
 | ------- | ---- | ------ | ------- | ----- |
-| Medical Cost Personal（`insurance.csv`） | 回归（目标：`charges`） | [stedy/Machine-Learning-with-R-datasets](https://github.com/stedy/Machine-Learning-with-R-datasets) | | 1338 行 × 7 列；类别列：`sex`、`smoker`、`region` |
-| 晶圆探针+老化电性测试（`wafer_probe/`） | 分类（探针参数 → 老化 pass/fail） | [SparrowChang/Machine-learning-project](https://github.com/SparrowChang/Machine-learning-project)（`Datasets/` 下的 `XGBoost_probe_postbi_combine.csv` 与 `test_limits.csv`） | 仓库未声明 License | 333 Die × 226 列（`WaferID/X/Y` + 102 `PROBE_TEST_*` + 120 `BI_TEST_*`）覆盖 23 片 Wafer；`test_limits.csv` 提供 634 个参数的规格上下限，用于派生 pass/fail 标签 |
+| Dry Bean（`dry_bean/dry_bean.csv`） | 多分类（7 种干豆） | [UCI ML Repository #602](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset) | CC BY 4.0 | 13611 行 × 17 列（16 形态学特征 + `Class`）；7 类：BARBUNYA / BOMBAY / CALI / DERMASON / HOROZ / SEKER / SIRA；最大类 DERMASON 3546，最小类 BOMBAY 522（6.8×，中度不平衡）；无缺失值 |
+| Forest Cover Type（`covertype/covtype.data`） | 多分类（7 种森林覆盖） | [UCI #31](https://archive.ics.uci.edu/dataset/31/covertype) | unlimited reuse（保留版权声明） | 581012 行 × 55 列（10 连续 + 4 `Wilderness_Area` + 40 `Soil_Type` 二值 + `Cover_Type`）；7 类极度不平衡 max/min=103×（最小类 Cottonwood/Willow 2747）；无缺失；原始 `.data` 无表头 |
 
-### Wafer 探针 → 老化电性数据
+### Dry Bean
 
-- **文件**：`wafer_probe/probe_combine.csv`（223 个测试参数 + 坐标）、`wafer_probe/test_limits.csv`（参数规格限）。
-- **下载**：运行 `notebooks/wafer_yield/00_download_wafer_data.ipynb`（自动下载 + SHA256 校验）。
-- **结构**：每行一个 Die，`X/Y` 为晶圆内坐标；`PROBE_TEST_*` 为探针（量产前）参数，`BI_TEST_*` 为老化（量产后）参数——对应晶圆测试「探针（量产前）→老化（量产后）」的双阶段结构。
-- **任务**：用探针参数预测某老化参数的 pass/fail（良率判断），目标列由 EDA 阶段按规格限自动挑选。
+- **特征**：16 个数值形态学特征 —— `Area`、`Perimeter`、`MajorAxisLength`、
+  `MinorAxisLength`、`AspectRation`、`Eccentricity`、`ConvexArea`、`EquivDiameter`、
+  `Extent`、`Solidity`、`roundness`、`Compactness`、`ShapeFactor1-4`。
+- **目标**：`Class`（7 类干豆品种）。
+- **量纲**：特征量纲跨度大（`Area` ~53000 vs `Compactness` ~0.8），树模型对单调变换不敏感、无需标准化，但 EDA 阶段需留意。
+- **生成方式**：由 UCI 原始 `Dry_Bean_Dataset.xlsx` 经 `pandas.read_excel` 转为 CSV（无内容改动）。
 
-## 快速开始
+### Forest Cover Type
 
-1. 下载你的数据集。
-2. 将文件放入 `datasets/`。
-3. 在 notebooks 中通过 `../datasets/your_file.csv` 引用。
+- **特征**：54 维 = 10 连续定量（`Elevation` / `Aspect` / `Slope` / 3× `Hillshade` / 4× `Distance`）+ 4 个二值 `Wilderness_Area1-4` + 40 个二值 `Soil_Type1-40`。
+- **目标**：`Cover_Type`（1–7：Spruce/Fir、Lodgepole Pine、Ponderosa Pine、Cottonwood/Willow、Aspen、Douglas-fir、Krummholz）。
+- **文件**：`covtype.data`（**无表头 CSV**，读取时 `pd.read_csv(path, header=None, names=COLUMNS)`）+ `covtype.info`（列定义文档）。
+- **不平衡**：max/min ≈ 103×，少数类仅 0.47%。
