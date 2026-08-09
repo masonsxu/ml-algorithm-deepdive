@@ -1,13 +1,13 @@
 # 数据集
 
-本目录用于描述实验中使用的数据集。真实数据文件**已被 git 忽略**
-（参见 `.gitignore`）—— 这里只存放说明文档。
+本目录存放实验用数据集与说明。当前**纳入版本控制**的真实数据：`insurance.csv`、
+`wafer_probe/`（豁免规则在 `.gitignore` 中单独放行）。
 
 ## 数据集规范
 
-- 原始数据一律不进入版本控制。
+- 真实数据入 git 前必须可在 `datasets/README.md` 查到登记（描述、license、来源）。
 - 每个数据集都要记录描述、许可证与下载链接。
-- 处理/清洗后的版本放在本地 `datasets/` 目录，而非 git 中。
+- 处理/清洗后的版本放在本地 `datasets/` 目录；提交前确认 license 允许分发。
 
 ## 数据集表（模板）
 
@@ -19,7 +19,7 @@
 ### Wafer 探针 → 老化电性数据
 
 - **文件**：`wafer_probe/probe_combine.csv`（223 个测试参数 + 坐标）、`wafer_probe/test_limits.csv`（参数规格限）。
-- **下载**：`uv run python scripts/download_wafer_data.py`（自动下载 + SHA256 校验）。
+- **下载**：运行 `notebooks/wafer_yield/00_download_wafer_data.ipynb`（自动下载 + SHA256 校验）。
 - **结构**：每行一个 Die，`X/Y` 为晶圆内坐标；`PROBE_TEST_*` 为探针（量产前）参数，`BI_TEST_*` 为老化（量产后）参数——对应晶圆测试「探针（量产前）→老化（量产后）」的双阶段结构。
 - **任务**：用探针参数预测某老化参数的 pass/fail（良率判断），目标列由 EDA 阶段按规格限自动挑选。
 

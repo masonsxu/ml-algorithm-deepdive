@@ -24,10 +24,14 @@ env/
 *.joblib
 *.h5
 
-# Data (keep the folder, ignore its contents)
+# Data (commit the real datasets; keep stray temp dirs ignored)
 /datasets/*
-!/datasets/.gitkeep
 !/datasets/README.md
+!/datasets/insurance.csv
+!/datasets/wafer_probe/
+/datasets/wafer_probe/*
+!/datasets/wafer_probe/probe_combine.csv
+!/datasets/wafer_probe/test_limits.csv
 
 # Models (keep the folder, ignore its contents)
 /models/*

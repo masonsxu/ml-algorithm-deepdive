@@ -25,9 +25,9 @@ notebook** 和一个**干净可复用的模块**。
 本仓库记录了一条**结构化的学习路径**。我们覆盖的每个算法都有：
 
 1. 📖 **理论** —— 可读、少数学公式的笔记，解释它是*如何*工作的。
-2. 🔬 **实验** —— 带可复现代码的 Jupyter notebooks。
+2. 🔬 **实验** —— 带可复现代码的 Jupyter notebooks（纯 notebook 项目，无 `src/` 包）。
 3. ⚖️ **对比** —— 诚实的横向对比基准（速度、内存、准确率）。
-4. 🗂️ **可复用代码** —— 精简的 `src/` 包，让 notebooks 保持短小。
+4. 🗂️ **自包含 notebook** —— 每个报告的实验逐本内联所需函数，可独立 Run All。
 
 明确的目标是**从理论理解过渡到实际应用**：读懂概念，跑通实验，记录你学到的
 东西，然后进入下一个算法。
@@ -58,6 +58,7 @@ notebook** 和一个**干净可复用的模块**。
 - [ ] 集成三大梯度提升器（stacking）
 
 ### 晶圆良率实战（真实数据）
+- [x] 数据准备 —— `notebooks/wafer_yield/00_download_wafer_data.ipynb`
 - [x] 特征分析 —— `notebooks/wafer_yield/01_feature_analysis.ipynb`
 - [x] XGBoost 训练+预测+可视化 —— `notebooks/wafer_yield/02_xgboost.ipynb`
 - [x] LightGBM + 空间维度特征 —— `notebooks/wafer_yield/03_lightgbm.ipynb`
@@ -73,8 +74,8 @@ notebook** 和一个**干净可复用的模块**。
 | **建模** | scikit-learn |
 | **超参数** | Optuna |
 | **可解释性** | SHAP |
-| **可视化** | matplotlib、seaborn |
-| **实验** | Jupyter notebooks |
+| **可视化** | Plotly（SHAP 图使用 matplotlib） |
+| **实验** | Jupyter notebooks（纯 notebook 项目） |
 
 ---
 
@@ -94,24 +95,23 @@ uv sync                        # 安装运行依赖 + 开发依赖（含 Jupyter
 
 ### 2. 添加数据集
 
-把真实数据放进 `datasets/`（该目录已被 git 忽略）：
+把真实数据放进 `datasets/`（新数据需登记到 `datasets/README.md` 并在 `.gitignore` 放行后提交）：
 
 ```bash
 cp /path/to/your/data.csv datasets/
 ```
 
+晶圆数据的下载已做成本 notebook（含 SHA256 校验）：
+`notebooks/wafer_yield/00_download_wafer_data.ipynb`。
+
 相应地更新 notebook 中的 `DATA_PATH` 占位符。
 
-### 3. 运行 notebook
+### 3. 运行 notebook（纯 notebook 项目）
+
+每个 notebook 自包含（工具函数内联，plotly 绘图），可直接 Run All：
 
 ```bash
-uv run jupyter notebook notebooks/xgboost/01_baseline_model.ipynb
-```
-
-### 4. 运行可复用脚本
-
-```bash
-uv run python -m src.train     # 占位 CLI 冒烟测试
+uv run jupyter notebook notebooks/wafer_yield/01_feature_analysis.ipynb
 ```
 
 ---
@@ -122,13 +122,10 @@ uv run python -m src.train     # 占位 CLI 冒烟测试
 ml-algorithm-deepdive/
 ├── docs/                  # 理论笔记（XGBoost、LightGBM、对比）
 ├── notebooks/
-│   ├── xgboost/           # 基线 → 调参 → 特征分析
-│   └── lightgbm/          # 基线 → 类别 → 基准测试
-├── src/
-│   ├── train.py           # 统一的 train_model()（XGB 与 LGB 通用）
-│   ├── predict.py         # 加载 + 预测辅助函数
-│   └── utils/             # data_loader、metrics、__init__
-├── datasets/              # 数据说明（原始数据已被 git 忽略）
+│   ├── xgboost/           # 基线 → 调参 → 特征分析（模板）
+│   ├── lightgbm/          # 基线 → 类别 → 基准测试（模板）
+│   └── wafer_yield/       # 晶圆良率实战：00 下载 → 01 特征分析 → 02 XGB → 03 LGB
+├── datasets/              # 真实数据与登记说明（已入库）
 ├── models/                # 序列化模型（已被 git 忽略）
 ├── pyproject.toml         # uv / Python 依赖管理
 └── LICENSE                # MIT
