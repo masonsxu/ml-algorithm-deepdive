@@ -1,0 +1,62 @@
+models:
+  - id: xgb_base
+    name: XGBoost 基线模型
+    framework: XGBoost
+    task: binary_classification
+    path: models/xgb_base_pipeline.pkl
+    target: BI_TEST_22
+    target_description: |
+      老化（量产后）电性测试 BI_TEST_22 是否落在规格上下限内：
+      1 = 优品（pass），0 = 失效（fail）。
+    description: |
+      仅用 99 个原始探针参数（PROBE_TEST_*）的 XGBoost 二分类基线。
+      无空间/偏移特征工程，单 Die 即可预测。
+    notes: 训练期 GroupKFold（按 Wafer 分组）CV 指标见 notebooks/wafer_yield/02_xgboost.ipynb。
+    output_example:
+      model_id: xgb_base
+      target: BI_TEST_22
+      n: 333
+      threshold: 0.5
+      summary:
+        pred_pass: 296
+        pred_fail: 37
+        mean_proba: 0.889
+        wafer_count: 23
+      rows:
+        - WaferID: 1
+          X: 8
+          Y: 1
+          proba: 0.9621
+          pred: 1
+
+  - id: lgb_spatial
+    name: LightGBM 空间特征模型
+    framework: LightGBM
+    task: binary_classification
+    path: models/lgb_spatial_pipeline.pkl
+    target: BI_TEST_22
+    target_description: |
+      老化（量产后）电性测试 BI_TEST_22 是否落在规格上下限内：
+      1 = 优品（pass），0 = 失效（fail）。
+    description: |
+      99 原始探针 + 99 空间邻域均值（_spatial）+ 99 离群偏移（_offset）= 297 维
+      特征的 LightGBM。空间/偏移特征依赖 Wafer 内统计，需整批 Wafer 数据输入。
+    notes: |
+      单 Wafer 或 Die 数过少时，spatial 退化为自身值、offset 退化（MAD→0 触发
+      1e-6 保护），预测置信度下降。训练期 CV 指标见 notebooks/wafer_yield/03_lightgbm.ipynb。
+    output_example:
+      model_id: lgb_spatial
+      target: BI_TEST_22
+      n: 333
+      threshold: 0.5
+      summary:
+        pred_pass: 295
+        pred_fail: 38
+        mean_proba: 0.889
+        wafer_count: 23
+      rows:
+        - WaferID: 1
+          X: 8
+          Y: 1
+          proba: 0.9385
+          pred: 1

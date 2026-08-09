@@ -52,3 +52,9 @@ htmlcov/
 # Logs
 logs/
 *.log
+
+# CodeGraph index
+.codegraph/
+
+# Node (app/frontend)
+node_modules/
