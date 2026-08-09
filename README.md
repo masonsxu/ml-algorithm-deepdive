@@ -13,10 +13,7 @@ notebook** 和一个**干净可复用的模块**。
 
 | Python | License | 最近提交 | 状态 |
 | ------ | ------- | ----------- | ------ |
-| ![Python](https://img.shields.io/badge/python-3.14-blue) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) | [![GitHub last commit](https://img.shields.io/github/last-commit/your-github-username/ml-algorithm-deepdive)](https://github.com/your-github-username/ml-algorithm-deepdive) | [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/your-github-username/ml-algorithm-deepdive) |
-
-> ⚠️ 发布前请将徽章链接中的 `your-github-username` 替换为你的真实 GitHub
-> 用户名。
+| ![Python](https://img.shields.io/badge/python-3.14-blue) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) | [![GitHub last commit](https://img.shields.io/github/last-commit/masonsxu/ml-algorithm-deepdive)](https://github.com/masonsxu/ml-algorithm-deepdive) | [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/masonsxu/ml-algorithm-deepdive) |
 
 ---
 
@@ -84,7 +81,7 @@ notebook** 和一个**干净可复用的模块**。
 ### 1. 用 uv 克隆并安装
 
 ```bash
-git clone https://github.com/your-github-username/ml-algorithm-deepdive.git
+git clone https://github.com/masonsxu/ml-algorithm-deepdive.git
 cd ml-algorithm-deepdive
 
 uv sync                        # 安装运行依赖 + 开发依赖（含 Jupyter）

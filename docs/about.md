@@ -26,5 +26,4 @@
 
 ## 杂项
 
-- `README.md` 徽章里有 `your-github-username` 占位符，发布前需替换，不要遗留新副本。
-- 仓库尚无任何 commit（文件已 staged）；若你新建文件，先 `git status` 确认，避免把 `datasets/*.csv`、`.venv` 等不该进仓库的文件加进去。
+- 若你新建文件，先 `git status` 确认，避免把 `.venv`、`.codegraph/`、`models/*.pkl` 等不该进仓库的文件加进去。

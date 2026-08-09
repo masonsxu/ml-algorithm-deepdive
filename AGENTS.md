@@ -27,4 +27,3 @@ Learning journal for gradient boosting (XGBoost / LightGBM): theory notes in `do
 - `datasets/` tracks the real datasets (currently `insurance.csv` and `wafer_probe/`), each registered in `datasets/README.md` (description, license, source). `models/` (except `.gitkeep`) stays gitignored — trained models are never committed.
 - Fetch wafer data by running `notebooks/wafer_yield/00_download_wafer_data.ipynb` (downloads into `datasets/wafer_probe/` + SHA256 check).
 - Docs, notebook markdown cells, and code comments are written in Chinese; identifiers, library names, and path placeholders stay in English.
-- `README.md` badges still contain a `your-github-username` placeholder to replace before release.
