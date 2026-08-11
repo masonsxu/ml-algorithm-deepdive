@@ -56,5 +56,8 @@ logs/
 # CodeGraph index
 .codegraph/
 
+# .omo (agent plan workspace)
+.omo/
+
 # Node (app/frontend)
 node_modules/
